@@ -30,27 +30,15 @@ class MainActivity : ComponentActivity() {
                 ChatScreen { userInput, setResponse ->
                     lifecycleScope.launch {
                         val response = server.setRequest(userInput)
-                        val text = response.choices?.firstOrNull()?.message?.content ?: "Что то ничего не получили"
+                        val text = response.choices
+                            ?.firstOrNull()
+                            ?.message
+                            ?.asAiResponseOrNull()
+                            ?.toFormattedText() ?: "Что то ничего не получили"
                         setResponse(text)
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Ii1TaskTheme {
-        Greeting("Android")
     }
 }
